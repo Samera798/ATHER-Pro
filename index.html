@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>بروفايل ATHAR | ATHER Coding — معرض الأعمال والخدمات</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b0816;
+      --surface: #141026;
+      --surface-2: #1c1736;
+      --text: #f8fafc;
+      --muted: #a5b4fc;
+      --purple: #7c3aed;
+      --purple-deep: #4c1d95;
+      --teal: #00cccc;
+      --teal-soft: rgba(0, 204, 204, 0.14);
+      --border: rgba(255, 255, 255, 0.09);
+    }
+    html[data-theme="light"] {
+      --bg: #f6f8fc;
+      --surface: #ffffff;
+      --surface-2: #eef2ff;
+      --text: #0f172a;
+      --muted: #475569;
+      --purple: #6d28d9;
+      --purple-deep: #ddd6fe;
+      --teal: #0d9488;
+      --teal-soft: rgba(13, 148, 136, 0.12);
+      --border: rgba(15, 23, 42, 0.1);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+    .topbar {
+      position: sticky; top: 0; z-index: 20;
+      background: color-mix(in srgb, var(--bg) 85%, transparent);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      min-height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; }
+    .logo-box {
+      width: 40px; height: 40px; border-radius: 12px;
+      background: linear-gradient(135deg, var(--purple), var(--teal));
+      color: #fff; display: grid; place-items: center; font-size: 1.2rem;
+    }
+    .brand small { display: block; color: var(--teal); font-size: 0.75rem; font-weight: 700; }
+    .theme-btn {
+      background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
+      padding: 8px 14px; border-radius: 11px; font-weight: 700; cursor: pointer;
+    }
+    .profile-hero {
+      padding: 48px 0 28px;
+      display: grid; grid-template-columns: 1.3fr 0.9fr; gap: 22px; align-items: center;
+    }
+    .badge {
+      display: inline-block; background: var(--teal-soft); color: var(--teal);
+      padding: 4px 14px; border-radius: 999px; font-size: 0.82rem; font-weight: 700; margin-bottom: 12px;
+    }
+    h1 { font-size: clamp(1.8rem, 3.8vw, 2.6rem); font-weight: 800; line-height: 1.25; margin-bottom: 10px; }
+    h1 span { color: var(--teal); }
+    .bio { color: var(--muted); font-size: 0.96rem; margin-bottom: 20px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn {
+      text-decoration: none; padding: 10px 18px; border-radius: 12px;
+      font-weight: 800; font-size: 0.9rem; border: none; cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+    }
+    .btn-primary { background: linear-gradient(90deg, var(--purple), var(--teal)); color: #fff; }
+    .btn-secondary { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
+    .info-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 20px;
+      display: grid; gap: 12px;
+    }
+    .info-item { background: var(--surface-2); border-radius: 14px; padding: 12px 14px; }
+    .info-item span { font-size: 0.78rem; color: var(--muted); display: block; }
+    .info-item strong { font-size: 0.95rem; color: var(--teal); }
+    .section { padding: 34px 0; }
+    .section-title { font-size: 1.45rem; font-weight: 800; margin-bottom: 6px; }
+    .section-sub { color: var(--muted); font-size: 0.9rem; margin-bottom: 18px; }
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+    .filter-btn {
+      background: var(--surface); color: var(--text); border: 1px solid var(--border);
+      padding: 7px 15px; border-radius: 999px; font-weight: 700; font-size: 0.85rem; cursor: pointer;
+    }
+    .filter-btn.active { background: linear-gradient(90deg, var(--purple), var(--teal)); color: #fff; border-color: transparent; }
+    .works-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 16px; }
+    .work-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
+      overflow: hidden; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .work-thumb {
+      height: 165px; background: linear-gradient(135deg, var(--purple-deep), var(--surface-2));
+      display: flex; align-items: center; justify-content: center; padding: 14px; text-align: center;
+      position: relative; overflow: hidden;
+    }
+    .work-thumb img { width: 100%; height: 100%; object-fit: cover; position: absolute; inset: 0; }
+    .work-thumb-label { position: relative; z-index: 2; font-weight: 800; font-size: 1.08rem; }
+    .work-body { padding: 16px; display: flex; flex-direction: column; gap: 12px; flex: 1; justify-content: space-between; }
+    .work-tag { font-size: 0.75rem; font-weight: 700; color: var(--teal); }
+    .work-body h3 { font-size: 1.05rem; margin: 3px 0 6px; }
+    .work-body p { font-size: 0.86rem; color: var(--muted); }
+    .work-btns { display: flex; gap: 8px; }
+    .work-btns .btn { flex: 1; padding: 8px 12px; font-size: 0.82rem; }
+    .modal {
+      display: none; position: fixed; inset: 0; z-index: 50;
+      background: rgba(0,0,0,0.75); align-items: center; justify-content: center; padding: 18px;
+    }
+    .modal.open { display: flex; }
+    .modal-box {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
+      max-width: 520px; width: 100%; padding: 18px; position: relative;
+    }
+    .modal-box img { width: 100%; max-height: 340px; object-fit: contain; border-radius: 12px; margin-bottom: 10px; }
+    .close-btn {
+      position: absolute; top: 10px; left: 10px; width: 32px; height: 32px;
+      border-radius: 50%; border: none; background: var(--surface-2); color: var(--text); font-weight: 800; cursor: pointer;
+    }
+    footer {
+      border-top: 1px solid var(--border); padding: 20px 0; margin-top: 30px;
+      color: var(--muted); font-size: 0.85rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+    }
+    @media (max-width: 780px) { .profile-hero { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="logo-box">A</div>
+        <div>
+          <span>ATHAR | أثر</span>
+          <small>ATHER Coding</small>
+        </div>
+      </div>
+      <button class="theme-btn" id="themeBtn" type="button">☀️ نهاري</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="profile-hero">
+      <div>
+        <span class="badge">بروفايل الأعمال والخدمات الرقمية</span>
+        <h1><span>ATHAR</span> — تصميم، برمجة، ذكاء اصطناعي، ومنتجات رقمية</h1>
+        <p class="bio">
+          ملف شامل يجمع نماذج أعمالي المنشورة في المواقع التفاعلية، منيو QR، الألعاب، شات الذكاء الاصطناعي،
+          المتجر الرقمي، ترميم الصور، وتصميم الإعلانات.
+        </p>
+        <div class="actions">
+          <a href="#works" class="btn btn-primary">تصفح جميع الأعمال</a>
+          <a href="https://wa.me/201106257996?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20ATHAR%D8%8C%20%D8%A7%D8%B7%D9%84%D8%B9%D8%AA%20%D8%B9%D9%84%D9%89%20%D8%A7%D9%84%D8%A8%D8%B1%D9%88%D9%81%D8%A7%D9%8A%D9%84%20%D9%88%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%AA%D9%88%D8%A7%D8%B5%D9%84" target="_blank" rel="noopener" class="btn btn-secondary">واتساب: 01106257996</a>
+          <a href="https://instagram.com/ather.coding" target="_blank" rel="noopener" class="btn btn-secondary">@ather.coding</a>
+        </div>
+      </div>
+
+      <aside class="info-card">
+        <div class="info-item">
+          <span>الهوية والعلامة</span>
+          <strong>ATHAR • ATHER Coding</strong>
+        </div>
+        <div class="info-item">
+          <span>التخصصات</span>
+          <strong>مواقع • منيو QR • ألعاب • AI • متجر رقمي • تصميم</strong>
+        </div>
+        <div class="info-item">
+          <span>التواصل المباشر</span>
+          <strong>واتساب 01106257996 — إنستغرام @ather.coding</strong>
+        </div>
+      </aside>
+    </section>
+
+    <section id="works" class="section">
+      <h2 class="section-title">معرض كافة الأعمال</h2>
+      <p class="section-sub">اختر التصنيف أو اضغط على أي عمل لفتحه مباشرة أو طلب مشروع مشابه عبر واتساب</p>
+
+      <div class="filters">
+        <button class="filter-btn active" data-cat="all" type="button">الكل (7)</button>
+        <button class="filter-btn" data-cat="web" type="button">الويب والمنيو</button>
+        <button class="filter-btn" data-cat="play" type="button">الألعاب</button>
+        <button class="filter-btn" data-cat="ai" type="button">الذكاء الاصطناعي</button>
+        <button class="filter-btn" data-cat="market" type="button">المتجر الرقمي</button>
+        <button class="filter-btn" data-cat="design" type="button">التصميم</button>
+      </div>
+
+      <div class="works-grid" id="worksGrid"></div>
+    </section>
+  </main>
+
+  <div class="modal" id="imgModal">
+    <div class="modal-box">
+      <button class="close-btn" id="closeModal" type="button">✕</button>
+      <img id="modalPic" src="" alt="" />
+      <h3 id="modalHeading"></h3>
+      <p id="modalText" style="color:var(--muted);font-size:0.88rem;margin-top:4px;"></p>
+    </div>
+  </div>
+
+  <footer class="container">
+    <span>© 2026 ATHAR | ATHER Coding</span>
+    <span>واتساب: 01106257996 • إنستغرام: @ather.coding</span>
+  </footer>
+
+  <script>
+    const works = [
+      {
+        cat: "web",
+        tag: "الويب والمنيو",
+        title: "أثر كافيه — منيو QR تفاعلي",
+        desc: "منيو رقمي سريع على الموبايل مع تصفية الأقسام وإرسال الطلب مباشرة عبر واتساب.",
+        url: "https://samera798.github.io/ather-menu/"
+      },
+      {
+        cat: "web",
+        tag: "الويب والمنيو",
+        title: "Grove street 69 — موقع جيم",
+        desc: "موقع تفاعلي لعرض الباقات والخدمات الرياضية مع واجهة عصرية.",
+        url: "https://samera798.github.io/grove-street-67/"
+      },
+      {
+        cat: "play",
+        tag: "الألعاب التفاعلية",
+        title: "تحدي أثر السريع — ATHAR PLAY",
+        desc: "لعبة أسئلة تفاعلية سريعة بعدّاد نقاط وتصميم متجاوب.",
+        url: "https://samera798.github.io/ather-play-quiz/"
+      },
+      {
+        cat: "ai",
+        tag: "الذكاء الاصطناعي",
+        title: "مساعد أثر الذكي — ATHAR AI",
+        desc: "شات تفاعلي مفتوح يجيب على استفسارات الزوار ويوجه للتواصل المباشر.",
+        url: "https://samera798.github.io/ather-ai-bot/"
+      },
+      {
+        cat: "market",
+        tag: "المتجر الرقمي",
+        title: "متجر أثر الرقمي — ATHAR MARKET",
+        desc: "واجهة عرض المنتجات والقوالب الرقمية الجاهزة مع طلب مباشر على واتساب.",
+        url: "https://samera798.github.io/ather-market/"
+      },
+      {
+        cat: "ai",
+        tag: "الذكاء الاصطناعي",
+        title: "ترميم وتحسين الصور القديمة (قبل وبعد)",
+        desc: "نموذج استعادة التفاصيل وتحسين جودة الصور القديمة بالذكاء الاصطناعي.",
+        img: "restore-sample.jpg"
+      },
+      {
+        cat: "design",
+        tag: "التصميم والإعلانات",
+        title: "بوستر إعلان بيتزا بريميوم تيست",
+        desc: "تصميم إعلاني مخصص لمنصات التواصل الاجتماعي لإبراز المنتج.",
+        img: "pizza-ad.jpg"
+      }
+    ];
+
+    const grid = document.getElementById("worksGrid");
+    const themeBtn = document.getElementById("themeBtn");
+    const modal = document.getElementById("imgModal");
+
+    function waLink(title) {
+      return `https://wa.me/201106257996?text=${encodeURIComponent("مرحباً ATHAR، أريد طلب خدمة مشابهة لـ: " + title)}`;
+    }
+
+    function renderWorks(cat = "all") {
+      const list = cat === "all" ? works : works.filter(w => w.cat === cat);
+      grid.innerHTML = list.map(item => {
+        const thumb = item.img
+          ? `<img src="${item.img}" alt="${item.title}" />`
+          : `<span class="work-thumb-label">${item.title}</span>`;
+
+        const viewBtn = item.url
+          ? `<a href="${item.url}" target="_blank" rel="noopener" class="btn btn-primary">فتح العمل ↗</a>`
+          : `<button type="button" class="btn btn-primary" onclick="openPic('${item.img}','${item.title.replace(/'/g,"\\'")}','${item.desc.replace(/'/g,"\\'")}')">عرض الصورة</button>`;
+
+        return `
+          <article class="work-card">
+            <div>
+              <div class="work-thumb">${thumb}</div>
+              <div class="work-body">
+                <div>
+                  <span class="work-tag">${item.tag}</span>
+                  <h3>${item.title}</h3>
+                  <p>${item.desc}</p>
+                </div>
+                <div class="work-btns">
+                  ${viewBtn}
+                  <a href="${waLink(item.title)}" target="_blank" rel="noopener" class="btn btn-secondary">اطلب مثلها</a>
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    window.openPic = function(src, title, desc) {
+      document.getElementById("modalPic").src = src;
+      document.getElementById("modalHeading").textContent = title;
+      document.getElementById("modalText").textContent = desc;
+      modal.classList.add("open");
+    };
+
+    document.getElementById("closeModal").onclick = () => modal.classList.remove("open");
+    modal.onclick = (e) => { if (e.target === modal) modal.classList.remove("open"); };
+
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderWorks(btn.dataset.cat);
+      };
+    });
+
+    themeBtn.onclick = () => {
+      const html = document.documentElement;
+      const next = html.dataset.theme === "dark" ? "light" : "dark";
+      html.dataset.theme = next;
+      themeBtn.textContent = next === "dark" ? "☀️ نهاري" : "🌙 ليلي";
+    };
+
+    renderWorks();
+  </script>
+</body>
+</html>
